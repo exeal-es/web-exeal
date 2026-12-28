@@ -1,3 +1,6 @@
+import { ACADEMIA_HOST, academiaTarget } from "../redirects/academia.mjs";
+
+// academia.exeal.com lleva al campus (302): redirects/academia.mjs.
 // Redirecciones permanentes (301), conservando la query:
 // - el dominio raíz y exeal.es (con y sin www) a www, con la misma ruta;
 // - el antiguo patterns.exeal.com y las rutas /patterns/ a /patrones/ en www.
@@ -18,6 +21,7 @@ const patternsPath = (path) => {
 export const onRequest = ({ request, next }) => {
   const url = new URL(request.url);
 
+  if (url.hostname === ACADEMIA_HOST) return Response.redirect(academiaTarget(url), 302);
   if (url.hostname === OLD_PATTERNS_HOST) {
     url.pathname = patternsPath(url.pathname);
     url.hostname = WWW;
