@@ -22,6 +22,10 @@ make dev
 make publish
 ```
 
+## Publicar un cambio
+
+Con una PR a `master`, que es producción (`www.exeal.com`). Para fusionarla hacen falta el check `build-and-deploy` en verde (deja en la PR un enlace a la preview) y una aprobación; la protección se aplica también a los administradores. Los agentes abren y fusionan sus PRs con la App `exeal-agent`: ver [AGENTS.md](AGENTS.md).
+
 ## How-to
 
 ### Patrones de ingeniería (`/patrones/`)
