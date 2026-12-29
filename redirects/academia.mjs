@@ -1,10 +1,11 @@
-// academia.exeal.com, la antigua academia en Thinkific, lleva a los cursos de hoy en el campus.
+// academia.exeal.com, la antigua academia en Thinkific, lleva a la página pública de cada curso, en aprende.exeal.com.
 // 302 y no 301: los navegadores recuerdan un 301 y un destino equivocado ya no se podría corregir.
 export const ACADEMIA_HOST = "academia.exeal.com";
-const CAMPUS = "https://campus.exeal.com";
+const CAMPUS = "https://campus.exeal.com"; // la portada: quien venía a entrar, entra
+const APRENDE = "https://aprende.exeal.com";
 
-// Curso público del campus: los nombres antiguos que llevan a él. Las direcciones de academia.exeal.com ya no
-// crecen: un curso nuevo del campus no hace falta aquí.
+// Curso público: los nombres antiguos que llevan a él. Las direcciones de academia.exeal.com ya no
+// crecen: un curso nuevo no hace falta aquí.
 const COURSES = {
   "10-pasos-para-mejorar-tu-codigo-hoy": ["object-calisthenics"],
   "a-prueba-de-fallos-tests-automaticos": ["testing-automatico", "a-prueba-de-fallos"],
@@ -33,7 +34,6 @@ const COURSES = {
   ],
   "masterclass-arquitectura-hexagonal": [],
   "mentalidad-exealente": [],
-  "practica-con-katas": [],
   "productos-con-impacto": [],
   "programar-en-equipo": [],
   refactorizacion: [],
@@ -48,7 +48,10 @@ const COURSES = {
   "web-de-punta-a-punta": [],
 };
 
-const CURRENT = new Map(Object.entries(COURSES).flatMap(([slug, old]) => [slug, ...old].map((name) => [name, slug])));
+// Fue un curso; hoy cada kata tiene su página.
+const KATAS = "practica-con-katas";
+
+const CURRENT = new Map(Object.entries({ ...COURSES, [KATAS]: [] }).flatMap(([slug, old]) => [slug, ...old].map((name) => [name, slug])));
 
 // /courses/<curso>[/...] y /courses/take/<curso>[/...], la de una lección. Undefined si no nombra un curso público.
 const courseIn = (path) => {
@@ -63,8 +66,8 @@ const courseIn = (path) => {
 
 export const academiaTarget = (url) => {
   const slug = courseIn(url.pathname);
-  const target = new URL(slug ? `/cursos/${slug}` : "/", CAMPUS);
-  // Solo los utm: el campus lee otros parámetros suyos, como los del login.
+  const target = slug === KATAS ? new URL("/katas/", APRENDE) : slug ? new URL(`/cursos/${slug}/`, APRENDE) : new URL("/", CAMPUS);
+  // Solo los utm: el campus y aprende leen otros parámetros suyos, como los del login o el nivel.
   for (const [key, value] of url.searchParams) if (key.startsWith("utm_")) target.searchParams.append(key, value);
   return target.toString();
 };

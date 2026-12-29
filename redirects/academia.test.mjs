@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { onRequest } from "../functions/_middleware.js";
 
 const PORTADA = "https://campus.exeal.com/";
-const curso = (slug) => `https://campus.exeal.com/cursos/${slug}`;
+const curso = (slug) => `https://aprende.exeal.com/cursos/${slug}/`;
 const WEB = Symbol("la propia web, sin redirigir");
 
 const live = process.env.ACADEMIA_LIVE === "1";
@@ -27,7 +27,7 @@ const academia = (paths) => {
   for (const [path, expected] of Object.entries(paths)) leadsTo(`https://academia.exeal.com${path}`, expected);
 };
 
-// Cursos que siguen en el campus con el mismo nombre.
+// Cursos que siguen con el mismo nombre.
 for (const slug of [
   "10-pasos-para-mejorar-tu-codigo-hoy",
   "a-prueba-de-fallos-tests-automaticos",
@@ -48,7 +48,6 @@ for (const slug of [
   "mas-alla-del-codigo",
   "masterclass-arquitectura-hexagonal",
   "mentalidad-exealente",
-  "practica-con-katas",
   "productos-con-impacto",
   "programar-en-equipo",
   "refactorizacion",
@@ -58,6 +57,8 @@ for (const slug of [
 ]) {
   academia({ [`/courses/${slug}`]: curso(slug) });
 }
+
+academia({ "/courses/practica-con-katas": "https://aprende.exeal.com/katas/" });
 
 // Cursos que cambiaron de nombre o que ahora son parte de otro.
 academia({
